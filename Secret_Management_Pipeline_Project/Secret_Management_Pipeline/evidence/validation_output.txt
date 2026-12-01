@@ -1,0 +1,33 @@
+SECRET CHECK:
+Secret validation passed. Values were not displayed.
+
+DEPLOY OUTPUT:
+{"deployment": "simulated", "application": "secure-demo", "status": "ready", "payment_client_configured": true, "database_configured": true}
+
+MISSING SECRET CHECK (expected failure):
+Secret validation failed. Missing variable names: PAYMENT_API_TOKEN, DATABASE_PASSWORD
+
+UNIT TESTS:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_application_does_not_print_secret_values (test_secrets.SecretHandlingTests.test_application_does_not_print_secret_values) ... ok
+test_missing_secret_fails_closed (test_secrets.SecretHandlingTests.test_missing_secret_fails_closed) ... ok
+test_pipeline_fails_when_secret_missing (test_secrets.SecretHandlingTests.test_pipeline_fails_when_secret_missing) ... ok
+test_pipeline_validation_does_not_print_values (test_secrets.SecretHandlingTests.test_pipeline_validation_does_not_print_values) ... ok
+test_required_secret_retrieved_from_environment (test_secrets.SecretHandlingTests.test_required_secret_retrieved_from_environment) ... ok
+test_unknown_secret_name_rejected (test_secrets.SecretHandlingTests.test_unknown_secret_name_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+
+Leak check: PASS (dummy secret values absent from captured output)
